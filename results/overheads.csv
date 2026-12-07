@@ -1,0 +1,7 @@
+experiment,operations,median_ns_per_op
+allocate_list_node,200000,45.558
+recycle_list_node,200000,2.965
+shuffled_queries,200000,7.8295
+ordered_queries,200000,1.475
+adjacent_thread_counters,400000,16.6627
+separate_thread_counters,400000,4.7125

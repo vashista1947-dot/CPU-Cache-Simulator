@@ -1,0 +1,8 @@
+# Seven requests from the original write-policy demo
+R 0000
+W 0000
+W 0000
+R 0040
+R 0200
+R 0400
+R 0000
