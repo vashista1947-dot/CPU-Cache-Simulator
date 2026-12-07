@@ -35,6 +35,8 @@ if(BUILD_TESTING)
     add_test(NAME ${group} COMMAND cache_tests ${group})
   endforeach()
   add_test(NAME cli_help COMMAND cache_simulator --help)
+  add_test(NAME cli_workflow COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:cache_simulator>
+           -DTRACES=${CMAKE_CURRENT_SOURCE_DIR}/traces -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.cmake)
   add_test(NAME cli_trace COMMAND cache_simulator --trace ${CMAKE_CURRENT_SOURCE_DIR}/traces/sample.trace --format json)
   add_test(NAME cli_invalid COMMAND cache_simulator --line-size 0)
   set_tests_properties(cli_invalid PROPERTIES WILL_FAIL TRUE)
