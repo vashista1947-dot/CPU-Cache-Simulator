@@ -1,0 +1,22 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    env:
+      UBSAN_OPTIONS: halt_on_error=1
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { compiler: g++, mode: Release, sanitizer: '' }
+          - { compiler: clang++, mode: Release, sanitizer: '' }
+          - { compiler: clang++, mode: Debug, sanitizer: 'address,undefined' }
+          - { compiler: g++, mode: Debug, sanitizer: thread }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=${{ matrix.mode }} -DSANITIZER=${{ matrix.sanitizer }}
+      - run: cmake --build build --parallel 2
+      - run: ctest --test-dir build --output-on-failure
